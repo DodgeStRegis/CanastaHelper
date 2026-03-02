@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canasta Helper</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="title">
+          <div class="title__name">Canasta Helper</div>
+          <div class="title__hint">
+            Setup discard pile, choose starter (← ↑ → ↓), then track actions per turn.
+          </div>
+        </div>
+        <div class="status" id="status" aria-live="polite"></div>
+      </header>
+
+      <main class="table">
+        <section class="seat seat--top" data-seat="top">
+          <div class="seat__label">Partner (top)</div>
+          <div class="seat__grid">
+            <div class="bucket">
+              <div class="bucket__label">In hand</div>
+              <div class="bucket__value" id="top-hand"></div>
+            </div>
+            <div class="bucket">
+              <div class="bucket__label">Discarded</div>
+              <div class="bucket__value" id="top-discarded"></div>
+            </div>
+            <div class="bucket">
+              <div class="bucket__label">Melded</div>
+              <div class="bucket__value" id="top-melded"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="seat seat--left" data-seat="left">
+          <div class="seat__label">Opponent (left)</div>
+          <div class="seat__grid">
+            <div class="bucket">
+              <div class="bucket__label">In hand</div>
+              <div class="bucket__value" id="left-hand"></div>
+            </div>
+            <div class="bucket">
+              <div class="bucket__label">Discarded</div>
+              <div class="bucket__value" id="left-discarded"></div>
+            </div>
+            <div class="bucket">
+              <div class="bucket__label">Melded</div>
+              <div class="bucket__value" id="left-melded"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="center">
+          <div class="center__panel">
+            <div class="center__title">
+              Discard pile (grouped)
+              <span class="pill" id="phase-label"></span>
+              <span class="pill pill--accent" id="current-player"></span>
+            </div>
+            <div class="center__discard" id="discard-summary"></div>
+            <div class="center__meta" id="discard-meta">
+              <span class="pill" id="top-card"></span>
+              <span class="pill" id="pile-frozen"></span>
+            </div>
+            <div class="center__controls">
+              <div class="actionRow actionRow--setup" role="group" aria-label="Setup">
+                <button class="btn" id="btn-add-discard" type="button">Add to discard</button>
+                <button class="btn" id="btn-begin-play" type="button">Begin play</button>
+              </div>
+
+              <div class="actionRow actionRow--play" role="group" aria-label="Play actions">
+                <button class="btn" id="btn-pickup" type="button">Pick up</button>
+                <button class="btn" id="btn-meld" type="button">Meld</button>
+                <button class="btn" id="btn-discard" type="button">Discard</button>
+              </div>
+
+              <label class="inputRow">
+                <div class="inputRow__label">Cards</div>
+                <input
+                  class="input"
+                  id="cards-input"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="e.g. 6667 or KK or 33344"
+                />
+              </label>
+
+              <div class="help">
+                <div class="help__line">
+                  Choose starter / current player with:
+                  <span class="kbd">←</span> opponent (left)
+                  <span class="kbd">↑</span> partner (top)
+                  <span class="kbd">→</span> opponent (right)
+                  <span class="kbd">↓</span> me (bottom)
+                </div>
+                <div class="help__line">
+                  Card entry: <span class="mono">2-9, T/10, J, Q, K, A</span> (+ optional suit <span class="mono">S/H/D/C</span>, e.g. <span class="mono">3H</span>; Joker = <span class="mono">X</span> or <span class="mono">JOKER</span>)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="seat seat--right" data-seat="right">
+          <div class="seat__label">Opponent (right)</div>
+          <div class="seat__grid">
+            <div class="bucket">
+              <div class="bucket__label">In hand</div>
+              <div class="bucket__value" id="right-hand"></div>
+            </div>
+            <div class="bucket">
+              <div class="bucket__label">Discarded</div>
+              <div class="bucket__value" id="right-discarded"></div>
+            </div>
+            <div class="bucket">
+              <div class="bucket__label">Melded</div>
+              <div class="bucket__value" id="right-melded"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="seat seat--bottom" data-seat="bottom">
+          <div class="seat__label">Me (bottom)</div>
+          <div class="seat__grid">
+            <div class="bucket">
+              <div class="bucket__label">In hand</div>
+              <div class="bucket__value" id="bottom-hand"></div>
+            </div>
+            <div class="bucket">
+              <div class="bucket__label">Discarded</div>
+              <div class="bucket__value" id="bottom-discarded"></div>
+            </div>
+            <div class="bucket">
+              <div class="bucket__label">Melded</div>
+              <div class="bucket__value" id="bottom-melded"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
